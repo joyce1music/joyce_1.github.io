@@ -1,17 +1,22 @@
-import React from "react";
+import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 
 import Desktop from "~/pages/Desktop";
 import Login from "~/pages/Login";
 import Boot from "~/pages/Boot";
 
+import BunnyBackgroundProvider from "~/components/bg/BunnyBackgroundProvider";
+
 import "@unocss/reset/tailwind.css";
 import "uno.css";
 import "katex/dist/katex.min.css";
 import "~/styles/index.css";
 
+import users from "~/configs/users"; // your pre-created users
+
 export default function App() {
   const [login, setLogin] = useState<boolean>(false);
+  const [currentUser, setCurrentUser] = useState<any>(users[0]); // default user 0
   const [booting, setBooting] = useState<boolean>(false);
   const [restart, setRestart] = useState<boolean>(false);
   const [sleep, setSleep] = useState<boolean>(false);
@@ -46,6 +51,8 @@ export default function App() {
     return (
       <Desktop
         setLogin={setLogin}
+        currentUser={currentUser} // <-- pass currentUser
+        setCurrentUser={setCurrentUser} // <-- optional, allow Desktop to update it
         shutMac={shutMac}
         sleepMac={sleepMac}
         restartMac={restartMac}
@@ -54,6 +61,8 @@ export default function App() {
   } else {
     return (
       <Login
+        currentUser={currentUser} // <-- add this
+        setCurrentUser={setCurrentUser} // <-- add this
         setLogin={setLogin}
         shutMac={shutMac}
         sleepMac={sleepMac}
@@ -68,6 +77,8 @@ const root = createRoot(rootElement);
 
 root.render(
   <React.StrictMode>
-    <App />
+    <BunnyBackgroundProvider>
+      <App />
+    </BunnyBackgroundProvider>
   </React.StrictMode>
 );

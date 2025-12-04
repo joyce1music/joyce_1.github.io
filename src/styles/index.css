@@ -1,5 +1,87 @@
 @import "./font.css";
 @import "./layout.css";
 @import "./component.css";
-@import "./bear.css";
+@import "./bunny.css";
 @import "./typora.css";
+
+/*
+#dock-networx > img,
+#root > div > div.spotlight > div:nth-child(2) > div.flex-1.vstack > div.w-4\/5.h-56 > img,
+#spotlight-networx > div.w-8.flex-center > img{
+  border-radius:.7rem;
+}
+*/
+/* --- GLOBAL STYLES / RESET for mobile behavior --- */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;       /* prevent the overall page from scrolling */
+}
+
+:root {
+  /* for mobile viewport height fix */
+  --vh: 100vh;
+}
+
+#root, #desktop {  /* adjust selectors to your root/desktop container IDs */
+  width: 100%;
+  height: 100vh;
+  /*height: calc(var(--vh) * 100);*/
+  overflow: hidden;       /* desktop container fixed, no overflow on the large page */
+  position: relative;
+}
+
+/* Inputs / textareas: prevent mobile zoom on focus and restrict expansion */
+input, textarea, select, button {
+  font-size: 16px !important;       /* avoids iOS auto-zoom on focus */
+  -webkit-text-size-adjust: 100%;
+  box-sizing: border-box;
+  max-width: 100vw;
+  max-height: 100vh;
+}
+
+textarea, input {
+  resize: none;        /* prevent manual resize by user */
+  overflow: auto;
+}
+
+/* Define a scrollable container inside each app/window content area */
+.window-content {
+  overflow-y: scroll;
+  overflow-x: scroll;
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  height: 100%;      /* fill window */
+  max-height: 100vh;
+}
+
+/* Optional: style scrollbar (for better visibility) */
+.window-content::-webkit-scrollbar {
+  width: 4.2px;
+}
+.window-content::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.4);
+  border-radius: 3px;
+}
+
+@keyframes neon-red-orange {
+  0%, 100% { box-shadow: 0 0 10px #ff4500, 0 0 2px #00c3ff, 0 0 3px #7700ff; }
+  50% { box-shadow: 0 0 20px #ea00ff, 0 0 4px #00fff2, 0 0 6px #b547ff; }
+}
+
+@keyframes neon-ice-blue {
+  0%, 100% { box-shadow: 0 0 5px #ff9900, 0 0 2px #ff4500, 0 0 3px #9600d1; }
+  50% { box-shadow: 0 0 10px #00ffff, 0 0 4px #cc00ff, 0 0 px #3f00d1; }
+}
+
+.neon-red-orange {
+  animation: neon-red-orange 1.5s infinite alternate;
+  border-radius: 999px;
+}
+
+.neon-ice-blue {
+  animation: neon-ice-blue 1.5s infinite alternate;
+  border-radius: 0.5rem;
+}

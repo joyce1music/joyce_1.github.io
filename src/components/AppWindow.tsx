@@ -2,6 +2,12 @@ import React from "react";
 import { Rnd } from "react-rnd";
 import { minMarginX, minMarginY, appBarHeight } from "~/utils";
 
+function updateVh() {
+  document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+}
+updateVh();
+window.addEventListener('resize', updateVh);
+
 const FullIcon = ({ size }: { size: number }) => (
   <svg
     className="icon"
@@ -102,6 +108,11 @@ const TrafficLights = ({ id, close, aspectRatio, max, setMax, setMin }: TrafficP
     </div>
   );
 };
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js");
+  });
+}
 
 const Window = (props: WindowProps) => {
   const dockSize = useStore((state) => state.dockSize);
@@ -187,7 +198,7 @@ const Window = (props: WindowProps) => {
       lockAspectRatioExtraHeight={props.aspectRatio ? appBarHeight : undefined}
       style={{ zIndex: props.z }}
       onMouseDown={() => props.focus(props.id)}
-      className={`overflow-hidden ${round} ${border} shadow-lg shadow-black/30 ${minimized}`}
+      className={`overflow-hidden ${round} ${border} shadow-lg shadow-purple/30 ${minimized}`}
       id={`window-${props.id}`}
     >
       <div

@@ -9,23 +9,39 @@ const apps: AppsData[] = [
     img: "img/icons/launchpad.png"
   },
   {
-    id: "bear",
-    title: "Bear",
+    id: "bunny",
+    title: "BurningXBunny",
     desktop: true,
     width: 860,
     height: 500,
     show: true,
-    y: -40,
-    img: "img/icons/bear.png",
-    content: <Bear />
+    y: -11,
+    img: "img/icons/bunny.png",
+    content: <Bunny />
+  },
+  {
+    id: "notepad",
+    title: "BunPa",
+    desktop: true,
+    width: 600,
+    height: 500,
+    img: "img/icons/bunpa.png", // add an icon
+    content: <Notepad />
+  },
+  {
+    id: "networx",
+    title: "NETWORX",
+    desktop: true,
+    img: "img/icons/networx42.png",
+    x: -0,
+    y: 20,
+    content: <NetWorx />
   },
   {
     id: "typora",
-    title: "Typora",
+    title: "BunNote",
     desktop: true,
-    width: 600,
-    height: 580,
-    y: -20,
+    y: -15,
     img: "img/icons/typora.png",
     content: <Typora />
   },
@@ -46,8 +62,8 @@ const apps: AppsData[] = [
     desktop: true,
     width: 900,
     height: 600,
-    x: 80,
-    y: -30,
+    x: 40,
+    y: -10,
     img: "img/icons/vscode.png",
     content: <VSCode />
   },
@@ -61,7 +77,7 @@ const apps: AppsData[] = [
     minWidth: 350 * 1.7,
     minHeight: 350 + appBarHeight,
     aspectRatio: 1.7,
-    x: -80,
+    x: -40,
     y: 20,
     content: <FaceTime />
   },
@@ -72,12 +88,19 @@ const apps: AppsData[] = [
     img: "img/icons/terminal.png",
     content: <Terminal />
   },
+//  {
+//    id: "github",
+//    title: "Github",
+ //   desktop: false,
+//    img: "img/icons/github.png",
+//    link: "https://github.com/Renovamen/playground-macos"
+//  },
   {
-    id: "github",
-    title: "Github",
-    desktop: false,
-    img: "img/icons/github.png",
-    link: "https://github.com/Renovamen/playground-macos"
+  id: "chat",
+  title: "Chat",
+  desktop: true,
+  img: "img/icons/github.png",
+  content: <Chat />
   }
 ];
 

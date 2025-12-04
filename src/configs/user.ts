@@ -1,9 +1,9 @@
 import type { UserData } from "~/types";
 
 const user: UserData = {
-  name: "Xiaohan Zou",
-  avatar: "img/ui/avatar.jpg",
-  password: ""
+  name: "0",
+  avatar: "img/ui/avatar.png",
+  password: "42"
 };
 
 export default user;
